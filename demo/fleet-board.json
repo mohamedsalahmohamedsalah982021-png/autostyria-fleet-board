@@ -1,0 +1,631 @@
+{
+  "generated_at": 1797226459.713193,
+  "config_dir": "/downloads/fleetboard/demo/Config",
+  "plugin_version": "9.7.2",
+  "roster": {
+    "total": 11,
+    "farm": 9,
+    "accounts": [
+      {
+        "server": "TestServer",
+        "char": "Delta",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "failed",
+        "state_label": "Failed",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "ABORTED",
+        "detail": "Bag full - cannot continue",
+        "changed_at": 1797226324.43,
+        "age_sec": 135.2831928730011,
+        "fresh": true,
+        "lamp_fresh": true,
+        "level": 120,
+        "flags": [
+          "Auto-register off"
+        ],
+        "fleet": {
+          "char": "Delta",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "failed",
+          "step": "ABORTED",
+          "detail": "Bag full - cannot continue",
+          "ts": 1797226324.43,
+          "source_file": "Delta.json"
+        },
+        "lamp": {
+          "char": "Delta",
+          "party_key": "delta",
+          "level": 120,
+          "quest_state": "WAITING_ACCEPT",
+          "state": "IDLE",
+          "script": "",
+          "date": "2026-12-14",
+          "ts": 1797225954.43,
+          "source_file": "Delta.json"
+        },
+        "settings": {
+          "disable_plugin": false,
+          "ignore_job_item_equip": false,
+          "disconnect_after_styria": false,
+          "allow_auto_register": false,
+          "auto_claim_rewards": true,
+          "return_to_job_after_styria": false,
+          "register_at": "00:00",
+          "days": {
+            "Monday": false,
+            "Tuesday": false,
+            "Wednesday": false,
+            "Thursday": false,
+            "Friday": true,
+            "Saturday": true,
+            "Sunday": false
+          },
+          "source_file": ""
+        },
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "India",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "unknown",
+        "state_label": "Unreadable record",
+        "operation": "",
+        "target": "",
+        "step": "",
+        "detail": "",
+        "changed_at": null,
+        "age_sec": null,
+        "fresh": null,
+        "lamp_fresh": true,
+        "level": null,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": null,
+        "lamp": {
+          "char": "India",
+          "party_key": "india",
+          "level": 0,
+          "quest_state": "WAITING_ACCEPT",
+          "state": "IDLE",
+          "script": "",
+          "date": "2026-12-14",
+          "ts": 1797226344.43,
+          "source_file": "India.json"
+        },
+        "settings": null,
+        "unreadable": [
+          "fleet status: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 35 (char 34)"
+        ]
+      },
+      {
+        "server": "TestServer",
+        "char": "Hotel",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "working",
+        "state_label": "Working",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "Profile",
+        "detail": "Loading Job profile",
+        "changed_at": 1797226342.43,
+        "age_sec": 117.2831928730011,
+        "fresh": true,
+        "lamp_fresh": true,
+        "level": 118,
+        "flags": [
+          "Plugin off"
+        ],
+        "fleet": {
+          "char": "Hotel",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "in_progress",
+          "step": "STEP_4_LOAD_PROFILE",
+          "detail": "Loading Job profile",
+          "ts": 1797226342.43,
+          "source_file": "Hotel.json"
+        },
+        "lamp": {
+          "char": "Hotel",
+          "party_key": "hotel",
+          "level": 118,
+          "quest_state": "WAITING_ACCEPT",
+          "state": "FARMING",
+          "script": "111-2.txt",
+          "date": "2026-12-14",
+          "ts": 1797226324.43,
+          "source_file": "Hotel.json"
+        },
+        "settings": {
+          "disable_plugin": true,
+          "ignore_job_item_equip": false,
+          "disconnect_after_styria": false,
+          "allow_auto_register": true,
+          "auto_claim_rewards": true,
+          "return_to_job_after_styria": false,
+          "register_at": "00:00",
+          "days": {
+            "Monday": false,
+            "Tuesday": false,
+            "Wednesday": false,
+            "Thursday": false,
+            "Friday": true,
+            "Saturday": true,
+            "Sunday": false
+          },
+          "source_file": ""
+        },
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Charlie",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "working",
+        "state_label": "Working",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "Town",
+        "detail": "Using Return Scroll",
+        "changed_at": 1797224854.43,
+        "age_sec": 1605.283192873001,
+        "fresh": false,
+        "lamp_fresh": false,
+        "level": 115,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": {
+          "char": "Charlie",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "in_progress",
+          "step": "STEP_2_RETURN_TOWN",
+          "detail": "Using Return Scroll",
+          "ts": 1797224854.43,
+          "source_file": "Charlie.json"
+        },
+        "lamp": {
+          "char": "Charlie",
+          "party_key": "charlie",
+          "level": 115,
+          "quest_state": "DONE",
+          "state": "IDLE",
+          "script": "",
+          "date": "2026-12-13",
+          "ts": 1797136354.43,
+          "source_file": "Charlie.json"
+        },
+        "settings": null,
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Echo",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "skipped",
+        "state_label": "Skipped (stall)",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "Stall",
+        "detail": "",
+        "changed_at": 1797226304.43,
+        "age_sec": 155.2831928730011,
+        "fresh": true,
+        "lamp_fresh": null,
+        "level": null,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": {
+          "char": "Echo",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "skipped",
+          "step": "Stall",
+          "detail": "",
+          "ts": 1797226304.43,
+          "source_file": "Echo.json"
+        },
+        "lamp": null,
+        "settings": null,
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Foxtrot",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "skipped",
+        "state_label": "Skipped (in Styria)",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "InStyria",
+        "detail": "",
+        "changed_at": 1797226309.43,
+        "age_sec": 150.2831928730011,
+        "fresh": true,
+        "lamp_fresh": null,
+        "level": null,
+        "flags": [
+          "Disconnect after",
+          "Returns to Job"
+        ],
+        "fleet": {
+          "char": "Foxtrot",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "skipped",
+          "step": "InStyria",
+          "detail": "",
+          "ts": 1797226309.43,
+          "source_file": "Foxtrot.json"
+        },
+        "lamp": null,
+        "settings": {
+          "disable_plugin": false,
+          "ignore_job_item_equip": false,
+          "disconnect_after_styria": true,
+          "allow_auto_register": true,
+          "auto_claim_rewards": true,
+          "return_to_job_after_styria": true,
+          "register_at": "00:00",
+          "days": {
+            "Monday": false,
+            "Tuesday": false,
+            "Wednesday": false,
+            "Thursday": false,
+            "Friday": true,
+            "Saturday": true,
+            "Sunday": false
+          },
+          "source_file": ""
+        },
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Alpha",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "done",
+        "state_label": "Done",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "DONE",
+        "detail": "",
+        "changed_at": 1797226334.43,
+        "age_sec": 125.2831928730011,
+        "fresh": true,
+        "lamp_fresh": true,
+        "level": 126,
+        "flags": [],
+        "fleet": {
+          "char": "Alpha",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "done",
+          "step": "DONE",
+          "detail": "",
+          "ts": 1797226334.43,
+          "source_file": "Alpha.json"
+        },
+        "lamp": {
+          "char": "Alpha",
+          "party_key": "alpha",
+          "level": 126,
+          "quest_state": "DONE",
+          "state": "FARMING",
+          "script": "Script 126.txt",
+          "date": "2026-12-14",
+          "ts": 1797226294.43,
+          "source_file": "Alpha.json"
+        },
+        "settings": {
+          "disable_plugin": false,
+          "ignore_job_item_equip": false,
+          "disconnect_after_styria": false,
+          "allow_auto_register": true,
+          "auto_claim_rewards": true,
+          "return_to_job_after_styria": false,
+          "register_at": "00:00",
+          "days": {
+            "Monday": false,
+            "Tuesday": false,
+            "Wednesday": false,
+            "Thursday": false,
+            "Friday": true,
+            "Saturday": true,
+            "Sunday": false
+          },
+          "source_file": ""
+        },
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Golf",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "done",
+        "state_label": "Done (already active)",
+        "operation": "Switch",
+        "target": "Job",
+        "step": "AlreadyActive",
+        "detail": "",
+        "changed_at": 1797226314.43,
+        "age_sec": 145.2831928730011,
+        "fresh": true,
+        "lamp_fresh": true,
+        "level": 111,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": {
+          "char": "Golf",
+          "op": "switch",
+          "cmd_id": 1765500000000,
+          "target": "Job",
+          "status": "done",
+          "step": "AlreadyActive",
+          "detail": "",
+          "ts": 1797226314.43,
+          "source_file": "Golf.json"
+        },
+        "lamp": {
+          "char": "Golf",
+          "party_key": "alpha",
+          "level": 111,
+          "quest_state": "FARMING",
+          "state": "FARMING",
+          "script": "111-1.txt",
+          "date": "2026-12-14",
+          "ts": 1797226334.43,
+          "source_file": "Golf.json"
+        },
+        "settings": null,
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Bravo",
+        "role": "Farm",
+        "in_roster": true,
+        "state": "done",
+        "state_label": "Done",
+        "operation": "Switch",
+        "target": "N",
+        "step": "DONE",
+        "detail": "",
+        "changed_at": 1797221354.43,
+        "age_sec": 5105.283192873001,
+        "fresh": false,
+        "lamp_fresh": null,
+        "level": null,
+        "flags": [
+          "Earlier command",
+          "No settings file"
+        ],
+        "fleet": {
+          "char": "Bravo",
+          "op": "switch",
+          "cmd_id": 1765490000000,
+          "target": "N",
+          "status": "done",
+          "step": "DONE",
+          "detail": "",
+          "ts": 1797221354.43,
+          "source_file": "Bravo.json"
+        },
+        "lamp": null,
+        "settings": null,
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Stall1",
+        "role": "Stall",
+        "in_roster": true,
+        "state": "idle",
+        "state_label": "No report",
+        "operation": "",
+        "target": "",
+        "step": "",
+        "detail": "",
+        "changed_at": null,
+        "age_sec": null,
+        "fresh": null,
+        "lamp_fresh": null,
+        "level": null,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": null,
+        "lamp": null,
+        "settings": null,
+        "unreadable": []
+      },
+      {
+        "server": "TestServer",
+        "char": "Stall2",
+        "role": "Stall",
+        "in_roster": true,
+        "state": "idle",
+        "state_label": "No report",
+        "operation": "",
+        "target": "",
+        "step": "",
+        "detail": "",
+        "changed_at": null,
+        "age_sec": null,
+        "fresh": null,
+        "lamp_fresh": null,
+        "level": null,
+        "flags": [
+          "No settings file"
+        ],
+        "fleet": null,
+        "lamp": null,
+        "settings": null,
+        "unreadable": []
+      }
+    ]
+  },
+  "counts": {
+    "total": 11,
+    "farm": 9,
+    "stall": 2,
+    "done": 3,
+    "working": 2,
+    "failed": 1,
+    "skipped": 2,
+    "idle": 2,
+    "unknown": 1,
+    "stale": 2
+  },
+  "commands": {
+    "switch": {
+      "kind": "switch",
+      "cmd_id": 1765500000000,
+      "issued_at": 1797226279.427,
+      "target": "Job",
+      "initiator": "Alpha",
+      "schedule_key": "",
+      "present": true,
+      "source_file": "AutoStyria_SwitchCommand.json",
+      "age_sec": 180.28619289398193,
+      "within_window": false
+    },
+    "reload": {
+      "kind": "reload",
+      "cmd_id": 1765400000000,
+      "issued_at": 1797217354.427,
+      "target": "",
+      "initiator": "Hotel",
+      "schedule_key": "",
+      "present": true,
+      "source_file": "AutoStyria_ReloadCommand.json",
+      "age_sec": 9105.286192893982,
+      "within_window": false
+    }
+  },
+  "summaries": [
+    {
+      "cmd_id": 1765500000000,
+      "op": "switch",
+      "target": "Job",
+      "done": 2,
+      "working": 2,
+      "failed": 1,
+      "skipped": 2,
+      "total": 9,
+      "complete": false,
+      "denom_basis": "9 farm characters",
+      "last_ts": 1797226342.43,
+      "failures": [
+        "Delta (Full Bag)"
+      ]
+    },
+    {
+      "cmd_id": 1765490000000,
+      "op": "switch",
+      "target": "N",
+      "done": 1,
+      "working": 0,
+      "failed": 0,
+      "skipped": 0,
+      "total": 11,
+      "complete": false,
+      "denom_basis": "roster 11 − 0 skipped = 11",
+      "last_ts": 1797221354.43,
+      "failures": []
+    }
+  ],
+  "schedule_mode": "summer",
+  "main_profile": "Job",
+  "lamp": {
+    "enabled": true,
+    "window": "18:00-19:00"
+  },
+  "sources": [
+    {
+      "path": "AutoStyria_FleetStatus/",
+      "bytes": 0,
+      "mtime": 1797226354.4277837,
+      "ok": true,
+      "note": "9 file(s)"
+    },
+    {
+      "path": "AutoStyria_LampStatus/",
+      "bytes": 0,
+      "mtime": 1797226354.4278865,
+      "ok": true,
+      "note": "6 file(s)"
+    },
+    {
+      "path": "AutoStyria_SwitchCommand.json",
+      "bytes": 117,
+      "mtime": 1797226354.4279218,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "path": "AutoStyria_ReloadCommand.json",
+      "bytes": 79,
+      "mtime": 1797226354.4279387,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "path": "AutoParty_ScheduleMode.txt",
+      "bytes": 7,
+      "mtime": 1797226354.4279563,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "path": "AutoStyria_MainProfile.txt",
+      "bytes": 4,
+      "mtime": 1797226354.4279697,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "path": "AutoStyria_LampConfig.json",
+      "bytes": 229,
+      "mtime": 1797226354.4279943,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "path": "AutoStyria/",
+      "bytes": 0,
+      "mtime": 1797226354.4280746,
+      "ok": true,
+      "note": "4 file(s)"
+    }
+  ],
+  "problems": [
+    "2 file(s) ending in .N.json ignored by the roster rule: TestServer_.N.json, TestServer_odd.name.N.json"
+  ],
+  "windows": {
+    "fleet_status_active_sec": 240.0,
+    "lamp_status_fresh_sec": 600.0,
+    "switch_command_max_age_sec": 180.0
+  }
+}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoStyria fleet board</title>
+<meta name="description" content="3/11 done · 1 failed · 8 stale">
+<style>
+:root{
+  --bg:#0e1116; --panel:#151b23; --panel2:#1b232d; --line:#28313d;
+  --txt:#e6edf3; --dim:#8b98a8; --dim2:#5f6b7a;
+  --ok:#3fb950; --warn:#d29922; --bad:#f85149; --info:#58a6ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:.2px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);
+  margin:30px 0 10px;font-weight:600}
+.sub{color:var(--dim);font-size:12.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--dim);
+  white-space:nowrap}
+.chip b{color:var(--txt);font-weight:600}
+.chip.k-ok{border-color:#1d4429;background:#0f2417;color:#7ee787}
+.chip.k-info{border-color:#1f3d5c;background:#0d1d2d;color:#9ccfff}
+.chip.k-warn{border-color:#4a3a10;background:#241d08;color:#e3b341}
+.chip.k-bad{border-color:#5c1f1f;background:#2b1111;color:#ff9b95}
+.chip.k-idle{border-color:#2b333d;background:#171d24;color:#8b98a8}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  margin-bottom:10px}
+.bar{height:7px;border-radius:4px;background:#0b0f14;overflow:hidden;border:1px solid #202832}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,#2ea043,#3fb950)}
+.bar.stalled>span{background:linear-gradient(90deg,#8e6d1f,#d29922)}
+.bar.broken>span{background:linear-gradient(90deg,#a03030,#f85149)}
+.big{display:flex;align-items:baseline;gap:8px;margin:9px 0 8px}
+.big .n{font-size:25px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.big .of{color:var(--dim);font-size:13px}
+.counts{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--panel2);color:var(--dim)}
+.tag.ok{color:#7ee787}.tag.info{color:#9ccfff}.tag.bad{color:#ff9b95}.tag.warn{color:#e3b341}
+.basis{margin-top:9px;font-size:11.5px;color:var(--dim2)}
+.fails{margin-top:9px;font-size:12px;color:#ff9b95;line-height:1.45}
+.notice{margin-top:16px;background:#1d1707;border:1px solid #4a3a10;border-radius:10px;
+  padding:13px 16px}
+.notice-h{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#e3b341;
+  font-weight:600;margin-bottom:7px}
+.notice p{margin:0 0 6px;font-size:12.5px;color:#d8c9a0;line-height:1.55}
+.notice code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  color:#e3b341;background:#0b0f14;border:1px solid #3d3310;border-radius:4px;padding:1px 5px}
+.notice b{color:#f0e0b8}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;
+  border-bottom:1px solid var(--line);background:var(--panel2)}
+.tools input[type=search]{background:#0b0f14;border:1px solid var(--line);color:var(--txt);
+  border-radius:7px;padding:6px 10px;font-size:13px;min-width:180px;outline:none}
+.tools input[type=search]:focus{border-color:#3d6b96}
+.fbtn{background:#0b0f14;border:1px solid var(--line);color:var(--dim);border-radius:7px;
+  padding:5px 10px;font-size:12px;cursor:pointer}
+.fbtn:hover{color:var(--txt);border-color:#3d4b5c}
+.fbtn.on{background:#16324a;border-color:#2f6d9e;color:#cfe8ff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid #1d242d;vertical-align:top;
+  white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim2);font-weight:600;
+  background:#121820;position:sticky;top:0;cursor:pointer;user-select:none;z-index:1}
+th:hover{color:var(--dim)}
+th .arrow{opacity:.45;font-size:10px;margin-left:4px}
+tbody tr:hover{background:#121821}
+td.detail{white-space:normal;max-width:300px;color:var(--dim);font-size:12.5px}
+td.char{font-weight:600}
+td.age{color:var(--dim);font-variant-numeric:tabular-nums}
+tr.r-failed{background:#1d1011}
+tr.r-failed:hover{background:#241315}
+tr.stale td{opacity:.62}
+tr.stale td.char::after{content:"stale";margin-left:7px;font-size:10px;letter-spacing:.4px;
+  text-transform:uppercase;color:#e3b341;border:1px solid #4a3a10;border-radius:4px;padding:1px 4px;
+  vertical-align:middle}
+.st{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11.5px;font-weight:600}
+.st-done{background:#0f2417;color:#7ee787;border:1px solid #1d4429}
+.st-working{background:#0d1d2d;color:#9ccfff;border:1px solid #1f3d5c}
+.st-failed{background:#2b1111;color:#ff9b95;border:1px solid #5c1f1f}
+.st-skipped{background:#241d08;color:#e3b341;border:1px solid #4a3a10}
+.st-idle{background:#171d24;color:#8b98a8;border:1px solid #2b333d}
+.st-unknown{background:#241d08;color:#e3b341;border:1px solid #4a3a10}
+.role{font-size:11.5px;color:var(--dim2)}
+.flag{display:inline-block;font-size:11px;color:#c9a227;background:#221c07;border:1px solid #3d3310;
+  border-radius:5px;padding:1px 6px;margin:0 4px 3px 0}
+.lvl{font-variant-numeric:tabular-nums}
+.empty{padding:22px;color:var(--dim);text-align:center}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.lg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.lg h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim)}
+.lg p{margin:0 0 7px;font-size:12.5px;color:var(--dim);line-height:1.55}
+.lg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#9ccfff;
+  background:#0b0f14;border:1px solid #1d242d;border-radius:4px;padding:1px 5px}
+.src{width:100%;font-size:12px;border-collapse:collapse}
+.src td{padding:5px 10px;border-bottom:1px solid #1a212a;color:var(--dim)}
+.src td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;color:#b9c6d4}
+.src td.num{text-align:right;font-variant-numeric:tabular-nums}
+.src tr.bad td:first-child{color:#ff9b95}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim2);
+  font-size:11.5px;line-height:1.6}
+@media print{
+  body{background:#fff;color:#111}
+  .panel,.card,.lg{background:#fff;border-color:#ccc}
+  .tools{display:none}
+  th{background:#f2f2f2;color:#333}
+  tr.stale td{opacity:1;color:#777}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>AutoStyria fleet board</h1>
+    <div class="sub">Read-only snapshot of the phBot Config directory. Generated 2026-12-14 07:39:44 &middot; <span class="mono">/downloads/proj-fleet-101/autostyria-fleet-board/demo/Config</span></div>
+  </div>
+  <div class="sub mono" style="text-align:right">plugin 9.7.2</div>
+</header>
+<div class="chips"><span class="chip k-idle">Schedule mode <b>summer</b></span><span class="chip k-idle">Main profile <b>Job</b></span><span class="chip k-idle">Job schedule <b>not set</b></span><span class="chip k-idle">Lamp window <b>18:00-19:00</b></span><span class="chip k-idle">Roster <b>11 accounts · 9 farm · 2 stall</b></span><span class="chip k-ok">Done <b>3</b></span><span class="chip k-info">Working <b>2</b></span><span class="chip k-bad">Failed <b>1</b></span><span class="chip k-warn">Skipped <b>2</b></span><span class="chip k-warn">Stale <b>8</b></span></div>
+
+
+<h2>Current command</h2>
+<div class="panel" style="padding:14px 16px">
+  <div class="chips" style="margin:0"><span class="chip k-warn">Command <b>Switch → Job</b></span><span class="chip k-idle">cmd_id <b>1765500000000</b></span><span class="chip k-warn">Window <b>closed</b></span><span class="chip k-idle">Age <b>8m 25s</b></span></div>
+  <div class="basis">Issued by UI button by Alpha at 2026-12-14 07:31:19 (8m 25s ago). Older than the plugin&#x27;s 180s window, so bots ignore it.</div>
+</div>
+
+<h2>Fleet summary by command</h2><div class="cards"><article class="card">
+  <div class="card-top">
+    <span class="chip k-info"><b>Switch → Job</b></span>
+    <span class="chip k-warn">Live <b>window closed</b></span>
+  </div>
+  <div class="bar broken"><span style="width:22.2%"></span></div>
+  <div class="big"><span class="n">2</span><span class="of">/ 9 done</span></div>
+  <div class="counts"><span class="tag ok">2 done</span><span class="tag info">2 working</span><span class="tag bad">1 failed</span><span class="tag warn">2 skipped</span></div>
+  <div class="fails">Failed: Delta (Full Bag)</div>
+  <div class="basis">total = 9 farm characters &middot; last report 7m 22s ago &middot; <span class="mono">cmd 1765500000000</span></div>
+</article><article class="card">
+  <div class="card-top">
+    <span class="chip k-info"><b>Switch → N</b></span>
+    <span class="chip k-idle">Archived <b>older command</b></span>
+  </div>
+  <div class="bar"><span style="width:9.1%"></span></div>
+  <div class="big"><span class="n">1</span><span class="of">/ 11 done</span></div>
+  <div class="counts"><span class="tag ok">1 done</span></div>
+  
+  <div class="basis">total = roster 11 − 0 skipped = 11 &middot; last report 1h 30m ago &middot; <span class="mono">cmd 1765490000000</span></div>
+</article></div>
+<h2>Characters</h2>
+<div class="panel">
+  <div class="tools">
+    <input type="search" id="q" placeholder="Filter rows...">
+    <button class="fbtn on" data-filter="all">All</button><button class="fbtn" data-filter="problem">Problems</button><button class="fbtn" data-filter="failed">Failed</button><button class="fbtn" data-filter="working">Working</button><button class="fbtn" data-filter="skipped">Skipped</button><button class="fbtn" data-filter="done">Done</button><button class="fbtn" data-filter="stale">Stale</button><button class="fbtn" data-filter="idle">No report</button>
+    <span class="sub" style="margin-left:auto"><b id="shown">11</b> of 11 rows</span>
+  </div>
+  <div class="scroll">
+    <table id="tbl">
+      <thead>
+      <tr>
+        <th data-col data-kind="text">Character <span class="arrow"></span></th>
+        <th data-col data-kind="text">Server <span class="arrow"></span></th>
+        <th data-col data-kind="text">Role <span class="arrow"></span></th>
+        <th data-col data-kind="text">Op <span class="arrow"></span></th>
+        <th data-col data-kind="text">Target <span class="arrow"></span></th>
+        <th data-col data-kind="text">Status <span class="arrow"></span></th>
+        <th data-col data-kind="text">Step <span class="arrow"></span></th>
+        <th data-col data-kind="text">Detail <span class="arrow"></span></th>
+        <th data-col data-kind="num">Changed <span class="arrow"></span></th>
+        <th data-col data-kind="num">Level <span class="arrow"></span></th>
+        <th data-col data-kind="text">Lamp <span class="arrow"></span></th>
+        <th data-col data-kind="text">Quest <span class="arrow"></span></th>
+        <th>Flags</th>
+      </tr>
+      </thead>
+      <tbody>
+<tr class="r-failed stale" data-state="failed stale problem" data-text="delta testserver farm failed switch job aborted bag full - cannot continue waiting_accept &lt;span class=&quot;flag&quot;&gt;auto-register off&lt;/span&gt;">
+  <td class="char" data-sort="delta">Delta</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="failed"><span class="st st-failed">Failed</span></td>
+  <td data-sort="aborted">ABORTED</td>
+  <td class="detail" data-sort="bag full - cannot continue">Bag full - cannot continue</td>
+  <td data-sort="1797226324.43">07:32:04<br><span class="age">7m 40s</span></td>
+  <td class="lvl" data-sort="120">120</td>
+  <td data-sort="idle (old)">IDLE (old)</td>
+  <td data-sort="waiting_accept">WAITING_ACCEPT</td>
+  <td class="role" ><span class="flag">Auto-register off</span></td>
+</tr>
+<tr class="r-unknown" data-state="unknown problem" data-text="india testserver farm unreadable record waiting_accept &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="india">India</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="">—</td>
+  <td data-sort="">—</td>
+  <td data-sort="unknown"><span class="st st-unknown">Unreadable record</span></td>
+  <td data-sort="">—</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="0.00">—<br><span class="age">—</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="idle">IDLE</td>
+  <td data-sort="waiting_accept">WAITING_ACCEPT</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-working stale" data-state="working stale" data-text="charlie testserver farm working switch job town using return scroll done &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="charlie">Charlie</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="working"><span class="st st-working">Working</span></td>
+  <td data-sort="town">Town</td>
+  <td class="detail" data-sort="using return scroll">Using Return Scroll</td>
+  <td data-sort="1797224854.43">07:07:34<br><span class="age">32m 10s</span></td>
+  <td class="lvl" data-sort="115">115</td>
+  <td data-sort="idle (old)">IDLE (old)</td>
+  <td data-sort="done">DONE</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-working stale" data-state="working stale" data-text="hotel testserver farm working switch job profile loading job profile waiting_accept &lt;span class=&quot;flag&quot;&gt;plugin off&lt;/span&gt;">
+  <td class="char" data-sort="hotel">Hotel</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="working"><span class="st st-working">Working</span></td>
+  <td data-sort="profile">Profile</td>
+  <td class="detail" data-sort="loading job profile">Loading Job profile</td>
+  <td data-sort="1797226342.43">07:32:22<br><span class="age">7m 22s</span></td>
+  <td class="lvl" data-sort="118">118</td>
+  <td data-sort="farming · 111-2.txt">FARMING · 111-2.txt</td>
+  <td data-sort="waiting_accept">WAITING_ACCEPT</td>
+  <td class="role" ><span class="flag">Plugin off</span></td>
+</tr>
+<tr class="r-skipped stale" data-state="skipped stale" data-text="echo testserver farm skipped (stall) switch job stall — &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="echo">Echo</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="skipped"><span class="st st-skipped">Skipped (stall)</span></td>
+  <td data-sort="stall">Stall</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="1797226304.43">07:31:44<br><span class="age">8m 00s</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="—">—</td>
+  <td data-sort="—">—</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-skipped stale" data-state="skipped stale" data-text="foxtrot testserver farm skipped (in styria) switch job instyria — &lt;span class=&quot;flag&quot;&gt;disconnect after&lt;/span&gt;&lt;span class=&quot;flag&quot;&gt;returns to job&lt;/span&gt;">
+  <td class="char" data-sort="foxtrot">Foxtrot</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="skipped"><span class="st st-skipped">Skipped (in Styria)</span></td>
+  <td data-sort="instyria">InStyria</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="1797226309.43">07:31:49<br><span class="age">7m 55s</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="—">—</td>
+  <td data-sort="—">—</td>
+  <td class="role" ><span class="flag">Disconnect after</span><span class="flag">Returns to Job</span></td>
+</tr>
+<tr class="r-done stale" data-state="done stale" data-text="alpha testserver farm done switch job done done">
+  <td class="char" data-sort="alpha">Alpha</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="done"><span class="st st-done">Done</span></td>
+  <td data-sort="done">DONE</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="1797226334.43">07:32:14<br><span class="age">7m 30s</span></td>
+  <td class="lvl" data-sort="126">126</td>
+  <td data-sort="farming · script 126.txt">FARMING · Script 126.txt</td>
+  <td data-sort="done">DONE</td>
+  <td class="role" >—</td>
+</tr>
+<tr class="r-done stale" data-state="done stale" data-text="bravo testserver farm done switch n done — &lt;span class=&quot;flag&quot;&gt;earlier command&lt;/span&gt;&lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="bravo">Bravo</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="n">N</td>
+  <td data-sort="done"><span class="st st-done">Done</span></td>
+  <td data-sort="done">DONE</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="1797221354.43">06:09:14<br><span class="age">1h 30m</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="—">—</td>
+  <td data-sort="—">—</td>
+  <td class="role" ><span class="flag">Earlier command</span><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-done stale" data-state="done stale" data-text="golf testserver farm done (already active) switch job alreadyactive farming &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="golf">Golf</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="farm">Farm</td>
+  <td data-sort="switch">Switch</td>
+  <td data-sort="job">Job</td>
+  <td data-sort="done"><span class="st st-done">Done (already active)</span></td>
+  <td data-sort="alreadyactive">AlreadyActive</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="1797226314.43">07:31:54<br><span class="age">7m 50s</span></td>
+  <td class="lvl" data-sort="111">111</td>
+  <td data-sort="farming · 111-1.txt">FARMING · 111-1.txt</td>
+  <td data-sort="farming">FARMING</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-idle" data-state="idle" data-text="stall1 testserver stall no report — &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="stall1">Stall1</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="stall">Stall</td>
+  <td data-sort="">—</td>
+  <td data-sort="">—</td>
+  <td data-sort="idle"><span class="st st-idle">No report</span></td>
+  <td data-sort="">—</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="0.00">—<br><span class="age">—</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="—">—</td>
+  <td data-sort="—">—</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+<tr class="r-idle" data-state="idle" data-text="stall2 testserver stall no report — &lt;span class=&quot;flag&quot;&gt;no settings file&lt;/span&gt;">
+  <td class="char" data-sort="stall2">Stall2</td>
+  <td class="role" data-sort="testserver">TestServer</td>
+  <td class="role" data-sort="stall">Stall</td>
+  <td data-sort="">—</td>
+  <td data-sort="">—</td>
+  <td data-sort="idle"><span class="st st-idle">No report</span></td>
+  <td data-sort="">—</td>
+  <td class="detail" data-sort="—">—</td>
+  <td data-sort="0.00">—<br><span class="age">—</span></td>
+  <td class="lvl" data-sort="-1">—</td>
+  <td data-sort="—">—</td>
+  <td data-sort="—">—</td>
+  <td class="role" ><span class="flag">No settings file</span></td>
+</tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2>How to read this page</h2>
+<div class="legend">
+  <div class="lg">
+    <h3>Where the numbers come from</h3>
+    <p>Each bot writes its own file and nothing else, so the board is a fan-in of
+       per-character files: <code>AutoStyria_FleetStatus/&lt;char&gt;.json</code> for
+       operation progress, <code>AutoStyria_LampStatus/&lt;char&gt;.json</code> for level
+       and the lamp quest.</p>
+    <p>A character with no status file has not reported since the plugin started, or
+       its file was removed. It shows as <b>No report</b>, never as quietly healthy.</p>
+  </div>
+  <div class="lg">
+    <h3>Freshness</h3>
+    <p>A row is <b>fresh</b> when its last report is within <b>240&nbsp;s</b>, the
+       plugin's own <code>FLEET_STATUS_ACTIVE_WINDOW_SEC</code> &mdash; the same window
+       it uses before it stops counting a bot as working. Older rows are dimmed and
+       tagged <b>stale</b>; they stay visible, because a bot that stopped reporting is
+       exactly what you want to see.</p>
+    <p>Lamp data goes stale after <b>600&nbsp;s</b> or when its <code>date</code> is not
+       today, matching the plugin's own lamp-status filter.</p>
+  </div>
+  <div class="lg">
+    <h3>Done / total</h3>
+    <p>The total is the plugin's own denominator, not a plain count: for a switch to
+       Job it is the number of farm characters, otherwise roster size minus skipped.
+       When more bots reported than that, the reported count wins. Each card prints its
+       own basis, so the arithmetic can be checked.</p>
+    <p>An <b>archived</b> card is a command whose file has since been replaced. The
+       plugin forgets those; this page keeps them because the records still exist.</p>
+  </div>
+  <div class="lg">
+    <h3>What this page does not do</h3>
+    <p>It never writes to the Config folder, never starts or stops a bot, never sends a
+       command, and never touches the game or the network. It only reads the files
+       listed below, at the moment it was generated.</p>
+  </div>
+</div>
+<h2>Files read</h2>
+<div class="panel">
+  <table class="src">
+    <tr><td>path (relative to Config)</td><td class="num">bytes</td><td class="num">modified</td><td>state</td></tr>
+    <tr class=""><td>AutoStyria_FleetStatus/</td><td class="num">—</td><td class="num">2026-12-14 07:39:44</td><td>9 file(s)</td></tr>
+    <tr class=""><td>AutoStyria_LampStatus/</td><td class="num">—</td><td class="num">2026-12-14 07:39:44</td><td>6 file(s)</td></tr>
+    <tr class=""><td>AutoStyria_SwitchCommand.json</td><td class="num">117</td><td class="num">2026-12-14 07:39:44</td><td>read</td></tr>
+    <tr class=""><td>AutoStyria_ReloadCommand.json</td><td class="num">80</td><td class="num">2026-12-14 07:39:44</td><td>read</td></tr>
+    <tr class=""><td>AutoParty_ScheduleMode.txt</td><td class="num">7</td><td class="num">2026-12-14 07:32:34</td><td>read</td></tr>
+    <tr class=""><td>AutoStyria_MainProfile.txt</td><td class="num">4</td><td class="num">2026-12-14 07:32:34</td><td>read</td></tr>
+    <tr class=""><td>AutoStyria_LampConfig.json</td><td class="num">229</td><td class="num">2026-12-14 07:32:34</td><td>read</td></tr>
+    <tr class="bad"><td>AutoStyria_JobSchedule.json</td><td class="num">—</td><td class="num">—</td><td>missing</td></tr>
+    <tr class=""><td>AutoStyria/</td><td class="num">—</td><td class="num">2026-12-14 07:39:44</td><td>4 file(s)</td></tr>
+  </table>
+</div>
+<h2>Notes</h2><div class="panel" style="padding:12px 16px"><p class="basis">2 file(s) ending in .N.json ignored by the roster rule: TestServer_.N.json, TestServer_odd.name.N.json</p></div>
+<footer>
+  Generated 2026-12-14 07:39:44 from <span class="mono">/downloads/proj-fleet-101/autostyria-fleet-board/demo/Config</span>. Record shapes taken from <span class="mono">autostyria_only.py</span> (plugin pVersion 9.7.2).
+  No file in the Config folder was opened for writing; no network request was made.
+</footer>
+</div>
+<script>
+(function(){
+  var input=document.getElementById('q');
+  var btns=[].slice.call(document.querySelectorAll('.fbtn[data-filter]'));
+  var rows=[].slice.call(document.querySelectorAll('#tbl tbody tr'));
+  var shown=document.getElementById('shown');
+  var active='all';
+  function apply(){
+    var q=(input&&input.value||'').toLowerCase();
+    var n=0;
+    rows.forEach(function(r){
+      var tags=(r.getAttribute('data-state')||'').split(' ');
+      var okState=(active==='all')||tags.indexOf(active)>=0;
+      var okText=(!q)||(r.getAttribute('data-text')||'').indexOf(q)>=0;
+      var show=okState&&okText;
+      r.style.display=show?'':'none';
+      if(show){n++;}
+    });
+    if(shown){shown.textContent=n;}
+  }
+  if(input){input.addEventListener('input',apply);}
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      active=b.getAttribute('data-filter');
+      btns.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      apply();
+    });
+  });
+  var dir={};
+  [].slice.call(document.querySelectorAll('#tbl th[data-col]')).forEach(function(th){
+    th.addEventListener('click',function(){
+      var idx=[].slice.call(th.parentNode.children).indexOf(th);
+      var kind=th.getAttribute('data-kind')||'text';
+      var asc=!dir[idx];
+      dir[idx]=asc;
+      var body=document.querySelector('#tbl tbody');
+      var list=[].slice.call(body.querySelectorAll('tr'));
+      list.sort(function(a,b){
+        var av=a.children[idx].getAttribute('data-sort');
+        var bv=b.children[idx].getAttribute('data-sort');
+        if(av===null){av=a.children[idx].textContent;}
+        if(bv===null){bv=b.children[idx].textContent;}
+        if(kind==='num'){
+          var an=parseFloat(av),bn=parseFloat(bv);
+          if(isNaN(an)){an=1e15;}
+          if(isNaN(bn)){bn=1e15;}
+          return asc?an-bn:bn-an;
+        }
+        return asc?String(av).localeCompare(String(bv)):String(bv).localeCompare(String(av));
+      });
+      list.forEach(function(r){body.appendChild(r);});
+      [].slice.call(th.parentNode.children).forEach(function(h){
+        var a=h.querySelector('.arrow'); if(a){a.textContent='';}
+      });
+      var ar=th.querySelector('.arrow'); if(ar){ar.textContent=asc?'\u25b2':'\u25bc';}
+    });
+  });
+})();
+</script>
+</body>
+</html>
