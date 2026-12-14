@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # ubuntu-22.04, not ubuntu-latest: setup-python has no 3.8 build for the
+    # newer image, and 3.8 is still in the supported matrix.
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Test
+        run: python -m pytest
+
+      - name: Build the demo board from the synthetic fixtures
+        run: python -m fleetboard --config-dir demo/Config --out /tmp/fleet-board.html
